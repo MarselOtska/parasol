@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-17T00:00:00Z",
+  "title": "Design System: Parasol",
+  "extensions": {
+    "colorMeta": {
+      "ink": {"role": "neutral", "displayName": "Sea Ink", "canonical": "oklch(0.235 0.055 236)", "tonalRamp": ["oklch(0.15 0.055 236)","oklch(0.235 0.055 236)","oklch(0.31 0.055 236)","oklch(0.4 0.055 236)","oklch(0.52 0.055 236)","oklch(0.64 0.055 236)","oklch(0.78 0.055 236)","oklch(0.92 0.055 236)"]},
+      "sand": {"role": "neutral", "displayName": "Hot Sand", "canonical": "oklch(0.875 0.072 80)", "tonalRamp": ["oklch(0.3 0.072 80)","oklch(0.42 0.072 80)","oklch(0.54 0.072 80)","oklch(0.66 0.072 80)","oklch(0.76 0.072 80)","oklch(0.875 0.072 80)","oklch(0.92 0.05 80)","oklch(0.96 0.03 80)"]},
+      "sun": {"role": "primary", "displayName": "Sun Gold", "canonical": "oklch(0.84 0.165 84)", "tonalRamp": ["oklch(0.3 0.165 84)","oklch(0.42 0.165 84)","oklch(0.54 0.165 84)","oklch(0.66 0.165 84)","oklch(0.74 0.16 70)","oklch(0.84 0.165 84)","oklch(0.9 0.12 84)","oklch(0.95 0.07 84)"]},
+      "coral": {"role": "secondary", "displayName": "Dusk Coral", "canonical": "oklch(0.67 0.175 36)", "tonalRamp": ["oklch(0.25 0.17 36)","oklch(0.35 0.17 33)","oklch(0.45 0.17 32)","oklch(0.55 0.17 30)","oklch(0.67 0.175 36)","oklch(0.77 0.13 36)","oklch(0.87 0.08 36)","oklch(0.95 0.03 36)"]},
+      "foam": {"role": "neutral", "displayName": "Foam", "canonical": "oklch(0.975 0.014 95)", "tonalRamp": ["oklch(0.3 0.014 95)","oklch(0.45 0.014 95)","oklch(0.6 0.014 95)","oklch(0.75 0.014 95)","oklch(0.86 0.03 210)","oklch(0.92 0.014 95)","oklch(0.95 0.014 95)","oklch(0.975 0.014 95)"]}
+    },
+    "typographyMeta": {
+      "display": {"displayName": "Display", "purpose": "Hero line only, Gloock."},
+      "headline": {"displayName": "Headline", "purpose": "Section h2."},
+      "body": {"displayName": "Body", "purpose": "Schibsted Grotesk reading text, 62ch max."},
+      "data": {"displayName": "Data", "purpose": "JetBrains Mono for sunbed numbers, clock, times."}
+    },
+    "shadows": [
+      {"name": "rest", "value": "0 1px 2px oklch(0.2 0.05 240 / 0.18), 0 6px 18px -6px oklch(0.2 0.05 240 / 0.25)", "purpose": "Buttons, queue cards."},
+      {"name": "lifted", "value": "0 2px 4px oklch(0.2 0.05 240 / 0.2), 0 24px 60px -18px oklch(0.18 0.06 240 / 0.55)", "purpose": "Foam cards, QR tag, button hover."}
+    ],
+    "motion": [
+      {"name": "ease-out", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "Default for state changes."},
+      {"name": "ease-in-out", "value": "cubic-bezier(0.65, 0, 0.35, 1)", "purpose": "Scroll-linked and symmetric moves."},
+      {"name": "dur-1", "value": "160ms", "purpose": "Press and hover lift."},
+      {"name": "dur-2", "value": "320ms", "purpose": "Colour and shadow."},
+      {"name": "dur-3", "value": "700ms", "purpose": "Header, tag tilt."}
+    ],
+    "breakpoints": [
+      {"name": "nav", "value": "880px"},
+      {"name": "hero", "value": "860px"},
+      {"name": "stage", "value": "959px"}
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button", "kind": "button", "refersTo": "button-primary",
+      "description": "Sun-gold pill; the single action.",
+      "html": "<button class=\"ds-btn\">Start free</button>",
+      "css": ".ds-btn{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:oklch(0.84 0.165 84);color:oklch(0.235 0.055 236);font-weight:600;font-size:1.05rem;box-shadow:0 1px 2px oklch(0.2 0.05 240 / 0.18),0 6px 18px -6px oklch(0.2 0.05 240 / 0.25);cursor:pointer;transition:transform 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 320ms cubic-bezier(0.16,1,0.3,1)}.ds-btn:hover{transform:translateY(-2px);box-shadow:0 2px 4px oklch(0.2 0.05 240 / 0.2),0 24px 60px -18px oklch(0.18 0.06 240 / 0.55)}.ds-btn:active{transform:scale(0.98)}.ds-btn:focus-visible{outline:2px solid oklch(0.84 0.165 84);outline-offset:3px}"
+    },
+    {
+      "name": "Ghost Button", "kind": "button", "refersTo": "button-ghost",
+      "description": "Inset ring pill for secondary actions on ink.",
+      "html": "<button class=\"ds-btn-ghost\">View source</button>",
+      "css": ".ds-btn-ghost{min-height:48px;padding:0 24px;border:0;border-radius:999px;background:transparent;color:oklch(0.975 0.014 95);font-weight:600;font-size:1.05rem;box-shadow:inset 0 0 0 1.5px currentColor;cursor:pointer;transition:transform 160ms cubic-bezier(0.16,1,0.3,1)}.ds-btn-ghost:hover{transform:translateY(-2px)}.ds-btn-ghost:focus-visible{outline:2px solid oklch(0.84 0.165 84);outline-offset:3px}"
+    },
+    {
+      "name": "Language Chip", "kind": "chip", "refersTo": "chip",
+      "description": "Pressable pill; selected fills foam.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\">Deutsch</button> <button class=\"ds-chip\" aria-pressed=\"true\">English</button>",
+      "css": ".ds-chip{min-height:40px;padding:0 16px;border:1.5px solid oklch(1 0 0 / 0.35);border-radius:999px;background:oklch(0.18 0.05 240 / 0.35);color:oklch(0.975 0.014 95);font-weight:600;font-size:0.9rem;cursor:pointer}.ds-chip:hover{border-color:oklch(0.975 0.014 95)}.ds-chip[aria-pressed='true']{background:oklch(0.975 0.014 95);color:oklch(0.235 0.055 236)}.ds-chip:focus-visible{outline:2px solid oklch(0.84 0.165 84);outline-offset:3px}"
+    },
+    {
+      "name": "Foam Card", "kind": "card", "refersTo": "card-foam",
+      "description": "Tilted paper card on the dark sea.",
+      "html": "<div class=\"ds-card\"><p>Hello</p></div>",
+      "css": ".ds-card{padding:24px 32px 32px;border-radius:14px;background:oklch(0.975 0.014 95);color:oklch(0.235 0.055 236);box-shadow:0 2px 4px oklch(0.2 0.05 240 / 0.2),0 24px 60px -18px oklch(0.18 0.06 240 / 0.55);rotate:1.5deg}"
+    },
+    {
+      "name": "Site Header Nav", "kind": "nav", "refersTo": "button-ghost",
+      "description": "Fixed glass header with brand, links, and clock pill.",
+      "html": "<header class=\"ds-nav\"><span class=\"ds-brand\">Parasol</span><a href=\"#\">Demo</a><span class=\"ds-clock\">12:00</span></header>",
+      "css": ".ds-nav{display:flex;align-items:center;gap:24px;padding:12px 24px;background:color-mix(in oklch,oklch(0.235 0.055 236) 82%,transparent);backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 oklch(1 0 0 / 0.08);color:oklch(0.975 0.014 95)}.ds-brand{font-family:Gloock,Georgia,serif;font-size:1.3rem}.ds-nav a{font-size:0.9rem;font-weight:500;color:inherit;text-decoration:none;opacity:0.85}.ds-nav a:hover{opacity:1;text-decoration:underline}.ds-clock{margin-left:auto;padding:4px 12px;border-radius:999px;background:oklch(1 0 0 / 0.1);color:oklch(0.84 0.165 84);font-size:0.9rem}"
+    },
+    {
+      "name": "QR Tag", "kind": "custom", "refersTo": "card-foam",
+      "description": "Hanging numbered tag with umbrella stripe; the signature object.",
+      "html": "<a class=\"ds-tag\" href=\"#\"><span class=\"ds-hole\"></span><b class=\"ds-no\">No. 14</b></a>",
+      "css": ".ds-tag{position:relative;display:grid;justify-items:center;width:190px;padding:32px 16px 16px;border-radius:14px 14px 28px 28px;background:oklch(0.975 0.014 95);color:oklch(0.235 0.055 236);text-decoration:none;box-shadow:0 2px 4px oklch(0.2 0.05 240 / 0.2),0 24px 60px -18px oklch(0.18 0.06 240 / 0.55);transform:rotate(-4deg);transform-origin:50% 0;transition:transform 700ms cubic-bezier(0.16,1,0.3,1)}.ds-tag:hover{transform:rotate(1deg)}.ds-tag::before{content:'';position:absolute;inset:0 0 auto;height:10px;border-radius:14px 14px 0 0;background:repeating-linear-gradient(90deg,oklch(0.67 0.175 36) 0 14px,oklch(0.975 0.014 95) 14px 28px)}.ds-hole{position:absolute;top:18px;width:12px;height:12px;border-radius:50%;background:oklch(0.235 0.055 236)}.ds-no{margin-top:16px;font-family:'JetBrains Mono',monospace;font-size:1.4rem}"
+    }
+  ],
+  "narrative": {
+    "northStar": "One Day on the Sand",
+    "overview": "The page is a single beach day. Saturated sea ink is the ground; a fixed WebGL sea behind it changes light as the visitor scrolls, and --day / --dusk push the sand sections toward coral as evening arrives. Reading surfaces are hot sand or pale foam cards set into the dark sea. Sun gold is the one action colour.",
+    "keyCharacteristics": ["Dark sea ink dominant, sand sections as reading islands.", "One action colour (sun gold), pill shaped.", "Time of day is a token: sand shifts up to 38% toward coral.", "Tilted foam paper objects carry content.", "Umbrella stripe is the ornament."],
+    "rules": [
+      {"name": "The Day Clock Rule", "body": "Sand surfaces use --sand-now, never raw sand, so they follow the time of day.", "section": "colors"},
+      {"name": "The One Gold Rule", "body": "Sun gold marks the action and focus; nothing else is gold.", "section": "colors"},
+      {"name": "The Serif Is Big Rule", "body": "Gloock appears only at step-2 and above (and the brand mark); small text is always the grotesk or the mono.", "section": "typography"},
+      {"name": "The Tinted Shadow Rule", "body": "Shadows are blurred and tinted with sea ink, never black and never hard-offset.", "section": "elevation"}
+    ],
+    "dos": ["Do put reading text on --sand-now with sand-ink, or on foam with ink; use foam on ink for everything else.", "Do build new sections from the spacing and type steps in the frontmatter.", "Do keep motion on --ease-out (160ms, 320ms, 700ms) and honour reduced motion.", "Do keep focus visible as the 2px sun ring."],
+    "donts": ["Don't use gold for decoration or add a second action colour.", "Don't use Gloock below step-2.", "Don't use hard offset or black shadows.", "Don't hard-code a sand value; go through --sand-now."]
+  }
+}

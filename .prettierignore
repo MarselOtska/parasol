@@ -1,0 +1,6 @@
+package-lock.json
+.impeccable
+dist
+coverage
+playwright-report
+test-results

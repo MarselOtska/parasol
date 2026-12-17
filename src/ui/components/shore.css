@@ -1,0 +1,42 @@
+.shore {
+  position: absolute;
+  inset-inline: 0;
+  top: 0;
+  height: clamp(56px, 8vw, 120px);
+  transform: translateY(calc(-100% + 1px));
+  pointer-events: none;
+}
+.shore--flip {
+  top: auto;
+  bottom: 0;
+  transform: translateY(calc(100% - 1px)) scaleY(-1);
+}
+.shore svg {
+  width: 100%;
+  height: 100%;
+}
+.shore__sand {
+  fill: var(--sand-now);
+}
+.shore__foam {
+  fill: none;
+  stroke: var(--foam);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 40 18 6 18;
+  vector-effect: non-scaling-stroke;
+  animation: foam-drift 9s linear infinite;
+  opacity: 0.85;
+}
+.shore__foam--far {
+  stroke-width: 1.5;
+  opacity: 0.45;
+  animation-duration: 14s;
+  animation-direction: reverse;
+}
+
+@keyframes foam-drift {
+  to {
+    stroke-dashoffset: -164;
+  }
+}
